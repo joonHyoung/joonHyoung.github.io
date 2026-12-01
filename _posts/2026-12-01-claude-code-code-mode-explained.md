@@ -1,8 +1,9 @@
 ---
 title: "클로드 코드 Code Mode 완전 정리: 원리, 장단점, 켜는 법"
 description: "클로드 코드의 새 기능 Code Mode가 도구를 하나씩 부르지 않고 자바스크립트 코드 안에서 한 번에 부르는 원리와 장점, 단점, 제약, 켜는 방법을 소개한 영상을 요약합니다."
+permalink: /ai-skills/claude-code-code-mode-explained/
 categories:
-  - "AI"
+  - "AI Skills"
 tag:
   - "Claude Code"
   - "Code Mode"
