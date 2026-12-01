@@ -1,13 +1,13 @@
 ---
-title: "AI 에이전트 시대의 핵심 개념 4가지: 휴먼 언더 더 루프부터 힐 클라이밍까지"
+title: "AI 에이전트 시대의 핵심 개념 4가지: 휴먼 온 더 루프부터 힐 클라이밍까지"
 date: 2026-12-01 16:32:26 +0900
-description: "커리어해커 알렉스 영상을 요약합니다. 에이전트 시대에 꼭 알아야 할 네 가지 개념인 Human Under the Loop, Human Attention, Evaluation, Hill Climbing을 차례로 설명합니다."
+description: "커리어해커 알렉스 영상을 요약합니다. 에이전트 시대에 꼭 알아야 할 네 가지 개념인 Human on the Loop, Human Attention, Evaluation, Hill Climbing을 차례로 설명합니다."
 permalink: /ai-skills/ai-agent-four-core-concepts/
 categories:
   - "AI Skills"
 tag:
   - "AI 에이전트"
-  - "Human Under the Loop"
+  - "Human on the Loop"
   - "Evaluation"
   - "Hill Climbing"
   - "자동화"
@@ -21,18 +21,18 @@ mathjax: false
 
 > 이 글은 유튜브 영상 [에이전트 핵심 개념 4가지, 12분이면 AI 대화에 낍니다 | 메타 엔지니어 해설](https://www.youtube.com/watch?v=9xAE1XQfHS0)의 내용을 요약·정리한 글입니다.
 
-이 글은 유튜브 채널 '커리어해커 알렉스'의 영상 「에이전트 핵심 개념 4가지, 12분이면 AI 대화에 낍니다」를 요약한 글입니다. 영상에서는 이 네 가지만 알면 AI에 관한 대부분의 대화를 따라갈 수 있다고 말합니다. 네 가지는 Human Under the Loop, Human Attention, Evaluation, Hill Climbing입니다.
+이 글은 유튜브 채널 '커리어해커 알렉스'의 영상 「에이전트 핵심 개념 4가지, 12분이면 AI 대화에 낍니다」를 요약한 글입니다. 영상에서는 이 네 가지만 알면 AI에 관한 대부분의 대화를 따라갈 수 있다고 말합니다. 네 가지는 Human on the Loop, Human Attention, Evaluation, Hill Climbing입니다.
 
 ## 사람이 루프 안에 있을까, 위에 있을까 (00:35)
 
-영상은 Human Under the Loop를 자동화의 관점에서 설명합니다. 자동화에는 여러 단계가 있다고 합니다. 버튼을 눌러 끝까지 돌린 뒤 검증하는 방식이 있습니다. 가끔 확인만 하는 방식도 있습니다. 한 번 시작하면 계속 돌고 보고서만 받는 방식도 있습니다.
+영상은 Human on the Loop를 자동화의 관점에서 설명합니다. 자동화에는 여러 단계가 있다고 합니다. 버튼을 눌러 끝까지 돌린 뒤 검증하는 방식이 있습니다. 가끔 확인만 하는 방식도 있습니다. 한 번 시작하면 계속 돌고 보고서만 받는 방식도 있습니다.
 
 이를 크게 두 가지로 나눕니다.
 
 - **Human in the Loop**: 사람이 자동화 루프 안에서 버튼을 누르거나 결과를 검증합니다.
-- **Human Under the Loop**: 기계가 24시간 돌고, 사람은 보고를 받으며 필요할 때만 개입합니다.
+- **Human on the Loop**: 기계가 24시간 돌고, 사람은 보고를 받으며 필요할 때만 개입합니다.
 
-영상은 자율주행에 비유합니다. 위기 상황에서 FSD를 끄고 운전대를 넘기는 것이 Human in the Loop입니다. 예상 밖 상황에서도 먼저 판단하고 행동한 뒤 사람에게 확인을 구하는 것이 Human Under the Loop라는 설명입니다.
+영상은 자율주행에 비유합니다. 위기 상황에서 FSD를 끄고 운전대를 넘기는 것이 Human in the Loop입니다. 예상 밖 상황에서도 먼저 판단하고 행동한 뒤 사람에게 확인을 구하는 것이 Human on the Loop라는 설명입니다.
 
 ## 루프를 이루는 네 요소 (03:21)
 
@@ -75,7 +75,7 @@ mathjax: false
 
 ## 정리
 
-- Human Under the Loop는 기계가 계속 돌고 사람은 보고를 받으며 필요할 때만 개입하는 구조입니다. 목표, 자동화, 행동, 거버넌스가 그 구성 요소입니다.
+- Human on the Loop는 기계가 계속 돌고 사람은 보고를 받으며 필요할 때만 개입하는 구조입니다. 목표, 자동화, 행동, 거버넌스가 그 구성 요소입니다.
 - 사람의 시간은 한정되어 있습니다. 그래서 AI가 못 하는 취향과 방향 조정에 사람의 주의력을 써야 합니다.
 - 평가는 사람의 감각과 노하우를 점수로 바꿔 AI가 스스로 시험하게 만드는 일입니다.
 - 힐 클라이밍은 점수를 기준으로 스스로 개선하며 올라가는 과정입니다. 재귀적 자기 개선(RSI)이라고도 부릅니다.
