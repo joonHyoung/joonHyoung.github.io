@@ -1,5 +1,6 @@
 ---
 title: "AI 시대 개발자의 사고력 지키기: 빈 문서에서 AI와 함께 쓰는 법"
+date: 2026-12-01 16:25:07 +0900
 description: "실리콘밸리 현직 개발자 알렉스의 라이브 세션을 정리했습니다. 사고의 외주화 문제, AI와 함께 문서를 쓰며 체득하는 방법, 도메인 전문가의 변화, 레거시 코드 재작성 전략을 다룹니다."
 permalink: /ai-skills/ai-era-developer-thinking-vibe-coding/
 categories:
