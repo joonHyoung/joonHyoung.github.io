@@ -27,18 +27,19 @@ layout: default
     {% endcomment %}
     <header class="tpost__hero">
       <div class="tpost__hero-inner">
-        <div class="tpost__hero-label">{{ page.strapline | default: post_cat | upcase }}</div>
+        <div class="tpost__hero-label">{{ page.strapline | default: page.categories.first | default: post_cat }}</div>
 
         <h1 id="page-title" class="tpost__title p-name" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>
 
         <div class="tpost__meta">
-          <span class="is-cat">{{ post_cat }}/</span>
+          <span class="is-cat">{{ page.categories | first | default: post_cat }}</span>
+          <span>·</span>
           <span>{{ page.date | date: "%Y-%m-%d" }}</span>
           <span>·</span>
           <span>{% if words < wpm %}1분{% else %}{{ words | divided_by: wpm }}분{% endif %} 소요</span>
           {% if series_idx %}
             <span>·</span>
-            <span>series {{ series_idx }}/{{ series_total }}</span>
+            <span>시리즈 {{ series_idx }}/{{ series_total }}편</span>
           {% endif %}
         </div>
       </div>
@@ -95,7 +96,7 @@ layout: default
 
     {% if rel_keys.size > 0 %}
       <div class="tpost__related">
-        <div class="tpost__label">RELATED</div>
+        <div class="tpost__label">관련 글</div>
         <div class="tpost__related-list">
           {% for key in rel_keys limit: 4 %}
             {% assign rel_idx = key | split: "-" | last | minus: 10000 %}
@@ -113,7 +114,7 @@ layout: default
       <div class="tpost__nav">
         {% if page.previous %}
           <a class="tpost__navcard" href="{{ page.previous.url | relative_url }}">
-            <em>← PREV</em>
+            <em>← 이전 글</em>
             <span>{{ page.previous.title }}</span>
           </a>
         {% else %}
@@ -121,7 +122,7 @@ layout: default
         {% endif %}
         {% if page.next %}
           <a class="tpost__navcard is-next" href="{{ page.next.url | relative_url }}">
-            <em>NEXT →</em>
+            <em>다음 글 →</em>
             <span>{{ page.next.title }}</span>
           </a>
         {% endif %}
@@ -132,14 +133,14 @@ layout: default
   <div class="tpost__rail">
     {% if page.toc %}
       <nav class="toc">
-        <header><h4 class="nav__title">{{ page.toc_label | default: "ON THIS PAGE" }}</h4></header>
+        <header><h4 class="nav__title">{{ page.toc_label | default: "목차" }}</h4></header>
         {% include toc.html sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
       </nav>
     {% endif %}
 
     {% if series_idx %}
       <div class="tpost__group is-divided">
-        <div class="tpost__label">SERIES · {{ page.series }}</div>
+        <div class="tpost__label">시리즈 · {{ page.series }}</div>
         <div class="series-progress">
           {% for p in in_series %}
             <span class="{% if forloop.index <= series_idx %}done{% endif %}"></span>
@@ -150,7 +151,7 @@ layout: default
     {% endif %}
 
     <div class="tpost__group is-divided">
-      <div class="tpost__label">WHOAMI</div>
+      <div class="tpost__label">소개</div>
       <div class="tpost__whoami-name">{{ site.author.name }}{% if site.author.bio %} · {{ site.author.bio }}{% endif %}</div>
       <div class="tpost__links">
         {% for link in site.author.links %}

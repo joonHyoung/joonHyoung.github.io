@@ -1,0 +1,60 @@
+@charset "utf-8";
+
+/* ==========================================================================
+   Notes skin — Redsnow's Anything Blog (2026-12 개편)
+   밝은 기본 + 기기 설정이 다크면 자동 다크.
+
+   색은 두 곳에 있다.
+   1) 여기의 SCSS 변수: Minimal Mistakes 기본 partials 가 컴파일 시점에 쓰는 값.
+      partials 는 darken()/mix() 같은 함수를 쓰므로 CSS 변수를 넣을 수 없다.
+      그래서 밝은 테마 값을 그대로 둔다.
+   2) _sass/notes-ui.scss 의 CSS 변수(--n-*): 실제 화면 색. 다크 모드 전환은
+      여기서만 한다. 새 스타일은 반드시 CSS 변수를 쓸 것.
+   ========================================================================== */
+
+/* 폰트 */
+$global-font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+$header-font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+$monospace-font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+
+$type-size-1: 2.0625rem;
+$type-size-2: 1.5rem;
+$type-size-3: 1.25rem;
+$type-size-4: 1rem;
+$type-size-5: 0.875rem;
+$type-size-6: 0.8125rem;
+$type-size-7: 0.75rem;
+$type-size-8: 0.6875rem;
+
+/* 본문 한 줄 길이 */
+$post-measure:           720px;
+
+/* 밝은 테마 기준값 (partials 용) */
+$accent:                 #e03e3e;
+$bg:                     #ffffff;
+$text:                   #1d2025;
+
+$background-color:       $bg;
+$text-color:             $text;
+$muted-text-color:       #6b7280;
+$primary-color:          $accent;
+$border-color:           #e6e8ec;
+$form-background-color:  #f6f7f9;
+$footer-background-color:$bg;
+$code-background-color:  #f3f4f6;
+$code-background-color-dark: #e5e7eb;
+
+$link-color:             $accent;
+$link-color-hover:       #c92a2a;
+$link-color-visited:     $accent;
+
+$masthead-link-color:         #4b5160;
+$masthead-link-color-hover:   $accent;
+$navicon-link-color-hover:    $accent;
+
+$success-color: #2f9e44;
+$warning-color: #f59f00;
+$danger-color:  #e03e3e;
+$info-color:    #1c7ed6;
+
+/* 코드 블록은 두 테마 모두 어두운 배경(base16 기본값)을 그대로 쓴다 */

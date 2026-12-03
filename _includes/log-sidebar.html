@@ -1,5 +1,5 @@
 {% comment %}
-  _includes/log-sidebar.html — 홈 우측 레일 (SEARCH / SERIES / TAGS / WHOAMI)
+  _includes/log-sidebar.html — 홈 우측 레일 (검색 / 시리즈 / 카테고리 / 태그 / 소개 / 방문)
   include 시 series_names 전달: {% include log-sidebar.html series_names=series_names %}
 {% endcomment %}
 
@@ -7,16 +7,16 @@
 
   {% if site.search == true %}
     <div class="tlog__rail-group">
-      <div class="tlog__label">SEARCH</div>
+      <div class="tlog__label">검색</div>
       <button type="button" class="tlog__search" onclick="document.querySelector('.search__toggle').click()">
-        <em>/</em><span>검색어 입력…</span>
+        <em><i class="fas fa-search" aria-hidden="true"></i></em><span>검색어 입력…</span>
       </button>
     </div>
   {% endif %}
 
   {% if include.series_names and include.series_names.size > 0 %}
     <div class="tlog__rail-group">
-      <div class="tlog__label">SERIES</div>
+      <div class="tlog__label">시리즈</div>
       {% for s in include.series_names %}
         {% assign s_posts = site.posts | where: "series", s %}
         {% comment %} 시리즈 링크는 최신편으로 — site.posts 정렬에 의존하지 않도록 날짜로 명시 정렬 {% endcomment %}
@@ -29,7 +29,7 @@
   {% endif %}
 
   <div class="tlog__rail-group">
-    <div class="tlog__label">CATEGORY</div>
+    <div class="tlog__label">카테고리</div>
     {% for cat in site.categories %}
       <a class="tlog__rail-item" href="{{ '/categories/#' | append: cat[0] | downcase | relative_url }}">
         <span>{{ cat[0] }}</span><span>{{ cat[1] | size }}</span>
@@ -38,7 +38,7 @@
   </div>
 
   <div class="tlog__rail-group">
-    <div class="tlog__label">TAGS</div>
+    <div class="tlog__label">태그</div>
     <div class="tlog__tagcloud">
       {% assign sorted_tags = site.tags | sort %}
       {% for tag in sorted_tags limit: 12 %}
@@ -48,7 +48,7 @@
   </div>
 
   <div class="tlog__whoami">
-    <div class="tlog__label">WHOAMI</div>
+    <div class="tlog__label">소개</div>
     <strong>{{ site.author.name }}{% if site.author.bio %} · {{ site.author.bio }}{% endif %}</strong>
     <p>{{ site.description }}</p>
     <div class="tlog__links">
@@ -68,7 +68,7 @@
       "–" 같은 깨진 값이 노출되지 않는다.
     {% endcomment %}
     <div class="tlog__rail-group tlog__stats" id="tlog-stats" hidden>
-      <div class="tlog__label">STATS</div>
+      <div class="tlog__label">방문</div>
       <div class="tlog__stat"><span>전체 방문</span><span data-gc="total">–</span></div>
       <div class="tlog__stat"><span>오늘 방문</span><span data-gc="today">–</span></div>
     </div>

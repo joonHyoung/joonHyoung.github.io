@@ -19,7 +19,7 @@ mathjax: false
 ---
 {% include video id="G1JkA_W-dYM" provider="youtube" %}
 
-> 이 글은 유튜브 영상 [이해가 병목이다 | 메타 시니어 엔지니어가 AI 답을 내 것으로 만드는 법 (AI 시대의 병목 1편)](https://www.youtube.com/watch?v=G1JkA_W-dYM)의 내용을 요약·정리한 글입니다.
+> 이 글은 유튜브 영상 [이해가 병목이다 \| 메타 시니어 엔지니어가 AI 답을 내 것으로 만드는 법 (AI 시대의 병목 1편)](https://www.youtube.com/watch?v=G1JkA_W-dYM)의 내용을 요약·정리한 글입니다.
 
 ## 영상 소개
 

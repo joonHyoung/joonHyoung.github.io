@@ -19,7 +19,7 @@ mathjax: false
 ---
 {% include video id="9xAE1XQfHS0" provider="youtube" %}
 
-> 이 글은 유튜브 영상 [에이전트 핵심 개념 4가지, 12분이면 AI 대화에 낍니다 | 메타 엔지니어 해설](https://www.youtube.com/watch?v=9xAE1XQfHS0)의 내용을 요약·정리한 글입니다.
+> 이 글은 유튜브 영상 [에이전트 핵심 개념 4가지, 12분이면 AI 대화에 낍니다 \| 메타 엔지니어 해설](https://www.youtube.com/watch?v=9xAE1XQfHS0)의 내용을 요약·정리한 글입니다.
 
 이 글은 유튜브 채널 '커리어해커 알렉스'의 영상 「에이전트 핵심 개념 4가지, 12분이면 AI 대화에 낍니다」를 요약한 글입니다. 영상에서는 이 네 가지만 알면 AI에 관한 대부분의 대화를 따라갈 수 있다고 말합니다. 네 가지는 Human on the Loop, Human Attention, Evaluation, Hill Climbing입니다.
 

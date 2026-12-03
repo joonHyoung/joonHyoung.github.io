@@ -4,9 +4,9 @@
 
 @charset "utf-8";
 
-@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // 변수 (terminal)
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // 변수 (notes)
 @import "minimal-mistakes"; // 테마 partials
-@import "terminal-ui"; // Terminal Log 컴포넌트 — 반드시 partials 뒤
+@import "notes-ui"; // 화면 컴포넌트·다크 모드 — 반드시 partials 뒤
 
 html {
     font-size: 14px; // originally 16px

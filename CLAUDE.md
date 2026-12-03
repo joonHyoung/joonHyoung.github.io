@@ -50,7 +50,7 @@ The root `Gemfile` mirrors the CI `.github/Gemfile` (both use the `github-pages`
   - Historical note: the legacy `--safe` Pages build only accepted whitelisted themes, which is why a `theme: jekyll-theme-hacker` line used to be load-bearing. The Actions workflow removed that constraint.
 - The home page is `index.html` (`layout: home`, `author_profile: true`). Previously duplicated as `index.md`/`index.markdown` — keep a single index file.
 - Comments: Disqus (`joonhyoung-github-io`). Search: lunr with full-content indexing. Analytics: Google gtag (`G-R6WK8J8QD8`).
-- Site skin is `air` (`minimal_mistakes_skin`); customize styling under `_sass/`.
+- Site skin is `notes` (`minimal_mistakes_skin`, 2026-12 redesign: light by default, automatic dark mode via `prefers-color-scheme`, red accent). Two layers of color: `_sass/minimal-mistakes/skins/_notes.scss` holds light-theme SCSS values for the theme partials (which use `darken()`/`mix()` and cannot take CSS variables), and `_sass/notes-ui.scss` holds the actual on-screen colors as CSS variables (`--n-*`) that switch in dark mode. New styles must use the `--n-*` variables or they stay light in dark mode. Markup class names (`.tframe`, `.tlog`, `.tpost`, `.log-list`) are kept from the earlier terminal design. The home page is a card grid whose thumbnails are the CI-generated OG images (`assets/images/og/`, `.github/scripts/og_images.py`, colors match the light theme).
 - Various verification/ownership files (`google*.html`, `naver*.html`, `ads.txt`, `robots.txt`, `sitemap.xml`, `feed.xml`) are served as-is and should not be renamed.
 
 ## Architecture
