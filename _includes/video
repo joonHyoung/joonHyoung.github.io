@@ -7,7 +7,12 @@
   {% when "vimeo" %}
     https://player.vimeo.com/video/{{ video_id }}?dnt=true
   {% when "youtube" %}
-    https://www.youtube-nocookie.com/embed/{{ video_id }}
+    {% comment %}
+      youtube-nocookie 를 쓰면 시청자의 YouTube 로그인 쿠키가 전달되지 않아
+      "로그인하여 봇이 아님을 확인하세요"가 뜨는 일이 있었다(2026-12-03).
+      공식 퍼가기 코드와 같은 www.youtube.com/embed 를 쓴다.
+    {% endcomment %}
+    https://www.youtube.com/embed/{{ video_id }}
   {% when "google-drive" %}
     https://drive.google.com/file/d/{{ video_id }}/preview
   {% when "bilibili" %}
@@ -19,6 +24,7 @@
 <!-- Courtesy of embedresponsively.com -->
 {% unless video_src == "" %}
   <div class="responsive-video-container">
-    <iframe src="{{ video_src }}" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowfullscreen></iframe>
+    {% comment %} referrerpolicy 가 없으면 YouTube 가 퍼가기 출처를 못 봐 재생을 막을 수 있다(공식 퍼가기 코드와 동일하게) {% endcomment %}
+    <iframe src="{{ video_src }}" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" webkitAllowFullScreen mozallowfullscreen allowfullscreen></iframe>
   </div>
 {% endunless %}
