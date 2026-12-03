@@ -1,0 +1,946 @@
+@charset "utf-8";
+
+/* ==========================================================================
+   Terminal Log — 컴포넌트 스타일
+   assets/css/main.scss 에서 minimal-mistakes partials **뒤에** import 됩니다.
+   (변수는 _sass/minimal-mistakes/skins/_terminal.scss)
+   ========================================================================== */
+
+body { background: $bg; }
+
+/* ==========================================================================
+   FRAME — 페이지 전체(마스트헤드 + 본문 + 푸터)를 감싸는 터미널 창 테두리
+
+   테두리는 .tframe **하나만** 그린다. 안쪽 카드(.tlog / .tpost)는 자체 테두리·
+   여백을 버리고 프레임을 꽉 채운다. 그래서 화면에는 완전한 박스 하나가 남는다.
+   마크업은 _layouts/default.html 참조.
+   ========================================================================== */
+
+.tframe {
+  /* 바깥 테두리는 내부 구분선($line)보다 밝게 — 배경과 붙어 보이지 않게 한다 */
+  border: 1px solid $frame-line;
+  border-radius: 3px;
+  background: $bg;
+  margin: 28px;
+  /* overflow:hidden 금지 — .tpost__rail 의 position:sticky 가 깨진다 */
+
+  /* 프레임 안쪽 여백은 각 섹션이 직접 관리한다 */
+  .initial-content { padding: 0; margin: 0; }
+
+  /* 상단 바 */
+  .masthead {
+    border-top: 0;
+    border-bottom: 1px solid $line;
+  }
+  .masthead__inner-wrap {
+    max-width: none;
+    margin: 0;
+    padding: 0 28px;
+  }
+
+  /* 하단 바 */
+  .page__footer {
+    margin: 0;
+    border-top: 1px solid $line;
+    background: $bg;
+
+    footer {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Minimal Mistakes 기본 사이드바는 쓰지 않는다.
+     이 디자인은 자체 우측 레일(.tlog__rail / .tpost__rail)을 쓴다. 기본
+     사이드바를 남겨두면 아카이브 레이아웃(/categories/, /tags/, /year-archive/)
+     에서 (1) 좌측에 nav 목록이 나오고 우측이 크게 비며, (2) 좁은 폭에서는
+     nav_list 의 아코디언 토글("Toggle menu +")이 본문 위로 튀어나온다.
+     -------------------------------------------------------------------------- */
+  .sidebar,
+  .page__footer-follow { display: none; }
+
+  /* 사이드바가 없으므로 본문이 프레임 폭을 그대로 쓴다 (아카이브 레이아웃) */
+  #main {
+    max-width: none;
+    width: auto;
+    margin: 0;
+    padding: 0 28px;
+  }
+  .archive,
+  .page {
+    float: none;
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+    margin-left: 0;
+  }
+}
+
+.tframe__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 28px;
+  font-family: $monospace-font-family;
+  font-size: 0.6875rem;
+  color: #43474e;
+}
+
+/* 화면이 좁아질수록 바깥 여백을 줄인다 — 좁은 폭에서 본문이 눌리지 않게 */
+@media (max-width: 64em) {
+  .tframe { margin: 16px; }
+}
+
+@media (max-width: 37.5em) {
+  .tframe { margin: 8px; }
+  .tframe .masthead__inner-wrap { padding: 0 18px; }
+  .tframe #main { padding: 0 18px; }
+  .tframe__foot { padding: 12px 18px; }
+}
+
+/* 상단 마스트헤드: 터미널 프롬프트 */
+.masthead {
+  border-bottom: 1px solid $line;
+  background: $bg;
+
+  .site-title {
+    font-family: $monospace-font-family;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: $accent;
+    letter-spacing: -0.01em;
+  }
+
+  .site-subtitle {
+    font-family: $monospace-font-family;
+    font-size: 0.75rem;
+    color: $text-faint;
+  }
+
+  .masthead__prompt {
+    font-family: $monospace-font-family;
+    font-size: 0.75rem;
+    color: $text-faint;
+    margin-left: 0.75em;
+    align-self: center;
+    white-space: nowrap;
+
+    /* greedy-nav 는 .visible-links 폭만 계산해서 이 프롬프트를 고려하지 않는다.
+       좁은 폭에서 내비 링크와 겹치므로(예: 768px 에서 CATEGORY 와 충돌) 숨긴다. */
+    @media (max-width: 64em) { display: none; }
+  }
+
+  .greedy-nav {
+    background: transparent;
+
+    a {
+      font-family: $monospace-font-family;
+      font-size: 0.71875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: $text-dim;
+
+      &:hover { color: $accent-dim; }
+    }
+
+    .visible-links a:before { background: $accent; }
+  }
+}
+
+/* 아카이브(카테고리·태그·연도) 공용 */
+.page__title {
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  color: #f2f3f5;
+  text-wrap: pretty;
+}
+
+.page__meta,
+.page__date,
+.page__taxonomy {
+  font-family: $monospace-font-family;
+  font-size: 0.71875rem;
+  color: $text-faint;
+}
+
+.sidebar {
+  .author__name  { font-size: 0.8125rem; color: $text; }
+  .author__bio   { font-size: 0.75rem; color: $text-dim; line-height: 1.7; }
+  .author__urls {
+    li { border: 0; }
+    a {
+      font-family: $monospace-font-family;
+      font-size: 0.6875rem;
+      color: $text-dim;
+      border: 1px solid #26282e;
+      padding: 5px 10px;
+      display: inline-block;
+      margin: 0 4px 6px 0;
+
+      &:hover { border-color: $accent; color: $accent-dim; text-decoration: none; }
+    }
+  }
+  h3, .nav__title {
+    font-family: $monospace-font-family;
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    color: #4d5259;
+    background: transparent;
+    text-transform: uppercase;
+  }
+}
+
+/* 코드 블록 */
+div.highlighter-rouge, figure.highlight, pre.highlight {
+  border: 1px solid $line;
+  border-radius: 0;
+  background: $bg-code;
+}
+code, pre, .highlight { font-family: $monospace-font-family; }
+
+/* 태그 / 카테고리 칩 */
+.page__taxonomy-item,
+.taxonomy__index a,
+.archive__item-tags a {
+  font-family: $monospace-font-family;
+  font-size: 0.6875rem;
+  border: 1px solid #26282e;
+  border-radius: 0;
+  background: transparent;
+  color: #9aa0a8;
+
+  &:hover { border-color: $accent; color: $accent-dim; }
+}
+
+/* 페이지네이션 */
+.pagination {
+  li a {
+    font-family: $monospace-font-family;
+    font-size: 0.71875rem;
+    border: 0;
+    border-radius: 0;
+    color: $text-faint;
+
+    &:hover { color: $text; background: transparent; }
+  }
+  li.active a, li a.current { color: $accent; background: transparent; }
+}
+
+/* 검색 */
+.search__toggle { color: $text-dim; &:hover { color: $accent; } }
+.search-input {
+  font-family: $monospace-font-family;
+  background: $bg;
+  color: $text;
+}
+
+/* 푸터 */
+.page__footer {
+  border-top: 1px solid $line;
+  background: $bg;
+  color: #43474e;
+  font-family: $monospace-font-family;
+  font-size: 0.6875rem;
+
+  a { color: #43474e; &:hover { color: $accent-dim; } }
+}
+
+/* 아카이브 목록 — DATE / CAT / TITLE / READ 4열 */
+.log-list {
+  border-top: 1px solid $line;
+
+  &__head {
+    display: grid;
+    grid-template-columns: 104px 68px 1fr 60px;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid $line;
+    font-family: $monospace-font-family;
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    color: #43474e;
+
+    span:last-child { text-align: right; }
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 104px 68px 1fr 60px;
+    gap: 16px;
+    align-items: baseline;
+    padding: 15px 12px;
+    margin: 0 -12px;
+    border-bottom: 1px solid $line-soft;
+    text-decoration: none;
+
+    @media (hover: hover) {
+      &:hover { background: $bg-raised; }
+    }
+  }
+
+  &__date, &__read { font-family: $monospace-font-family; font-size: 0.71875rem; color: $text-faint; }
+  &__read { text-align: right; }
+  &__cat  { font-family: $monospace-font-family; font-size: 0.71875rem; color: $accent; }
+  &__title { font-size: 0.875rem; font-weight: 400; color: $text; line-height: 1.5; display: block; text-wrap: pretty; }
+  &__excerpt { font-size: 0.78125rem; color: #6f747c; line-height: 1.6; margin: 6px 0 0; text-wrap: pretty; }
+  &__tags { font-family: $monospace-font-family; font-size: 0.65625rem; color: #4d5259; display: block; margin-top: 6px; }
+}
+
+@media (max-width: 37.5em) {
+  .log-list__head { display: none; }
+  .log-list__row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "date read" "cat cat" "title title";
+    row-gap: 6px;
+  }
+  .log-list__date { grid-area: date; }
+  .log-list__read { grid-area: read; }
+  .log-list__cat { grid-area: cat; }
+  .log-list__body { grid-area: title; }
+}
+
+/* ==========================================================================
+   HOME — 터미널 로그 프레임 (시안 1a · 01)
+   ========================================================================== */
+
+/* 폭·사이드바·여백은 .tframe 이 담당한다 (home/single 마크업에는 #main·.sidebar 가 없다) */
+body.layout--home {
+  .archive__subtitle { display: none; }
+  .initial-content, .page__content, .archive {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    float: none;
+  }
+
+  @media (max-width: 37.5em) {
+    #main { padding: 0 14px; }
+  }
+}
+
+/* 테두리·여백은 .tframe 이 담당한다 — 카드는 프레임 안을 채우기만 한다 */
+.tlog {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  font-family: $monospace-font-family;
+
+  /* ⚠ 여기에 border 관련 선언을 넣지 말 것.
+     `.tlog a`(특이도 0,1,1)는 `.tlog__tagchip`·`.tlog__btn`·`.tlog__row`
+     (0,1,0)를 이기므로, 예전의 `border-bottom: 0` 이 칩·버튼의 아래변과
+     목록 행 구분선을 지워버렸다. 테마에는 링크에 border-bottom 을 주는
+     규칙이 없어 애초에 리셋도 불필요하다. */
+  a, a:visited, a:hover, a:focus {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  &__main { border-right: 1px solid $line; min-width: 0; }
+
+  /* 필터 행 */
+  &__filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-bottom: 1px solid $line;
+  }
+  &__filter-label { font-size: 0.6875rem; color: #4d5259; }
+  &__chip {
+    font-size: 0.6875rem;
+    padding: 4px 11px;
+    border: 1px solid #2c2f36;
+    color: #9aa0a8;
+    cursor: pointer;
+    background: transparent;
+    line-height: 1.4;
+
+    &:hover { border-color: $accent; color: $accent-dim; }
+    &.is-active { background: $accent; border-color: $accent; color: $bg; }
+  }
+  &__sort {
+    margin-left: auto;
+    font-size: 0.6875rem;
+    padding: 4px 11px;
+    border: 1px solid #26282e;
+    color: $text-dim;
+    background: transparent;
+    cursor: pointer;
+
+    &:hover { border-color: $accent; color: $accent-dim; }
+  }
+
+  /* 컬럼 헤더 */
+  &__head {
+    display: grid;
+    grid-template-columns: 104px 68px 1fr 60px;
+    gap: 16px;
+    padding: 10px 28px;
+    border-bottom: 1px solid $line;
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    color: #43474e;
+
+    span:last-child { text-align: right; }
+  }
+
+  /* 행 */
+  &__row {
+    display: grid;
+    grid-template-columns: 104px 68px 1fr 60px;
+    gap: 16px;
+    align-items: baseline;
+    padding: 15px 28px;
+    border-bottom: 1px solid $line-soft;
+    background: transparent;
+
+    @media (hover: hover) {
+      &:hover { background: $bg-raised; }
+    }
+    &:focus { background: transparent; outline: 0; }
+    &.is-hidden { display: none; }
+  }
+  &__date, &__read { font-size: 0.71875rem; color: $text-faint; }
+  &__read { text-align: right; }
+  &__cat { font-size: 0.71875rem; color: $accent; }
+  &__body { min-width: 0; display: block; }
+  &__title {
+    display: block;
+    font-family: $global-font-family;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: $text;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  &__excerpt {
+    display: block;
+    font-family: $global-font-family;
+    font-size: 0.78125rem;
+    color: #6f747c;
+    line-height: 1.6;
+    margin-top: 6px;
+    text-wrap: pretty;
+  }
+  &__tags { display: block; font-size: 0.65625rem; color: #4d5259; margin-top: 6px; }
+
+  /* 페이지네이션 — JS 가 현재 필터 결과에 맞춰 그린다.
+     [hidden] 을 따로 지정하는 이유: display:flex 가 브라우저 기본
+     [hidden]{display:none} 을 이겨버려서 숨김이 먹지 않는다. */
+  &__pager {
+    display: flex;
+    gap: 12px;
+    padding: 16px 28px;
+    font-size: 0.71875rem;
+    color: $text-faint;
+
+    a:hover { color: $text; }
+    .is-current { color: $accent; }
+
+    &[hidden] { display: none; }
+  }
+
+  /* 우측 레일 */
+  &__rail {
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  &__label { font-size: 0.625rem; color: #4d5259; letter-spacing: 0.14em; }
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #26282e;
+    padding: 9px 11px;
+    width: 100%;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+
+    &:hover { border-color: #3a3d45; }
+    em { color: $accent; font-style: normal; font-size: 0.75rem; }
+    span { font-size: 0.75rem; color: $text-faint; }
+  }
+  &__rail-group { display: flex; flex-direction: column; gap: 11px; }
+  &__rail-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78125rem;
+    color: #b9bdc4;
+
+    span:first-child { font-family: $global-font-family; }
+    span:last-child { color: #4d5259; }
+    &:hover, &:hover span { color: $accent-dim; }
+  }
+  &__tagcloud { display: flex; flex-wrap: wrap; gap: 5px; }
+  &__tagchip {
+    font-size: 0.65625rem;
+    line-height: 1.4;
+    padding: 3px 8px;
+    border: 1px solid #23252b;
+    color: #8a9098;
+
+    &:hover { border-color: $accent; color: $accent-dim; }
+  }
+  /* 방문자 수 (GoatCounter) — 레일 최하단.
+     [hidden] 을 따로 지정하는 이유: .tlog__rail-group 의 display:flex 가
+     브라우저 기본 [hidden]{display:none} 을 이겨버려서 숨김이 먹지 않는다. */
+  &__stats {
+    border-top: 1px solid $line;
+    padding-top: 20px;
+
+    &[hidden] { display: none; }
+  }
+  &__stat {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78125rem;
+    color: #b9bdc4;
+
+    span:first-child { font-family: $global-font-family; }
+    span:last-child { color: #4d5259; }
+  }
+
+  &__whoami {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid $line;
+    padding-top: 20px;
+
+    strong { font-family: $global-font-family; font-size: 0.78125rem; color: $text; font-weight: 400; }
+    p {
+      font-family: $global-font-family;
+      font-size: 0.75rem;
+      color: $text-dim;
+      line-height: 1.7;
+      margin: 0;
+    }
+  }
+  &__links { display: flex; gap: 8px; margin-top: 4px; }
+  &__btn {
+    font-size: 0.6875rem;
+    padding: 5px 10px;
+    border: 1px solid #26282e;
+    color: #9aa0a8;
+
+    &:hover { border-color: $accent; color: $accent-dim; }
+  }
+}
+
+@media (max-width: 64em) {
+  .tlog { grid-template-columns: 1fr; }
+  .tlog__main { border-right: 0; border-bottom: 1px solid $line; }
+}
+
+@media (max-width: 37.5em) {
+  .tlog__head { display: none; }
+  .tlog__row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "date read" "cat cat" "body body";
+    row-gap: 6px;
+    padding: 14px 18px;
+  }
+  .tlog__date { grid-area: date; }
+  .tlog__read { grid-area: read; }
+  .tlog__cat { grid-area: cat; }
+  .tlog__body { grid-area: body; }
+  .tlog__filter { flex-wrap: wrap; padding: 12px 18px; }
+  .tlog__sort { margin-left: 0; }
+}
+
+/* ==========================================================================
+   POST — 터미널 로그 프레임 (시안 1a · 02)
+   ========================================================================== */
+
+/* 폭·사이드바·여백은 .tframe 이 담당한다 (single 마크업에는 #main·.sidebar 가 없다) */
+body.layout--single {
+  .page, .page__inner-wrap {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    float: none;
+  }
+}
+
+/* 테두리·여백은 .tframe 이 담당한다 — 카드는 프레임 안을 채우기만 한다 */
+.tpost {
+  font-family: $monospace-font-family;
+  display: grid;
+  grid-template-columns: 1fr 260px;
+
+  /* ⚠ `.tpost a` 에 border 리셋을 넣지 말 것 — .tpost__tag / __navcard / __btn
+     의 아래변이 지워진다 (.tlog 쪽 주석과 같은 이유). */
+
+  /* UI 성격의 링크(태그 칩·이전/다음 카드·버튼)는 밑줄을 없앤다.
+     테마에 전역 `a { text-decoration: none }` 이 없어 브라우저 기본 밑줄이
+     남는다. 홈(.tlog)은 링크 리셋에서 이미 처리돼 있어 서로 달라 보였다.
+     본문 링크(.tpost__body a)는 그대로 밑줄을 유지한다 — 글 속의 링크는
+     색만으로 구분하면 접근성이 떨어진다. */
+  &__tag,
+  &__navcard,
+  &__btn { text-decoration: none; }
+
+  &__main {
+    border-right: 1px solid $line;
+    padding: 44px 64px 56px;
+    min-width: 0;
+
+    /* 본문 컬럼을 하나로 통일하고 가운데 정렬한다.
+       이전에는 __body 와 __nav 만 740px 로 잘려 왼쪽에 붙고, __meta·__title·
+       __tags 는 영역 전체(938px)를 써서 본문만 왼쪽으로 치우쳐 보이고
+       오른쪽에 200px 가까운 빈 공간이 남았다.
+       세로 여백은 각 요소가 이미 정하므로 좌우만 auto 로 둔다. */
+    > * {
+      max-width: $post-measure;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  /* 상단 히어로 배너 (이미지가 아니라 HTML/CSS).
+     .tpost__main 의 패딩을 음수 margin 으로 상쇄해 좌우 가장자리까지 채우고,
+     안쪽 wrapper 가 본문과 같은 컬럼($post-measure)에 맞춰 정렬한다.
+     ⚠ 음수 margin 값은 .tpost__main 의 padding 과 짝이다. 한쪽만 바꾸면 어긋난다. */
+  &__hero {
+    max-width: none;
+    margin: -44px -64px 44px;
+    padding: 52px 64px 44px;
+    background:
+      radial-gradient(120% 140% at 0% 0%, rgba($accent, 0.10), transparent 60%),
+      $bg-raised;
+    border-bottom: 1px solid $line;
+  }
+  &__hero-inner {
+    max-width: $post-measure;
+    margin: 0 auto;
+  }
+  &__hero-label {
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
+    color: $accent;
+
+    &:after {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 2px;
+      background: $accent;
+      margin-top: 10px;
+    }
+  }
+  /* 히어로 안에서는 제목·메타의 세로 여백을 배너 리듬에 맞춘다 */
+  &__hero .tpost__title { margin-top: 18px; margin-bottom: 16px; }
+  &__hero .tpost__meta  { margin-bottom: 0; }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.71875rem;
+    color: $text-faint;
+    margin-bottom: 22px;
+
+    .is-cat { color: $accent; }
+  }
+
+  &__title {
+    font-family: $global-font-family;
+    font-size: 2.0625rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+    color: #f2f3f5;
+    margin-top: 0;
+    margin-bottom: 22px; // 단축 속성을 쓰면 .tpost__main > * 의 좌우 auto 가 덮여 가운데 정렬이 깨진다
+    text-wrap: pretty;
+  }
+
+  /* 본문 */
+  &__body {
+    font-family: $global-font-family;
+    max-width: $post-measure;
+
+    p, li {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: #a7abb3;
+      text-wrap: pretty;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: $monospace-font-family;
+      font-weight: 500;
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      color: #4d5259;
+      text-transform: none;
+      border: 0;
+      margin: 2.8em 0 1em;
+      line-height: 1.5;
+
+      &:before { content: "## "; color: #33373d; }
+    }
+
+    strong { color: #d7d9dd; }
+
+    blockquote {
+      border-left: 2px solid $accent;
+      padding: 2px 0 2px 20px;
+      margin: 1.6em 0;
+      font-style: normal;
+      color: #c9cdd4;
+
+      p { color: #c9cdd4; }
+    }
+
+    /* 인라인 코드 (본문 중간의 `code`) */
+    code {
+      font-family: $monospace-font-family;
+      background: $bg-raised;
+      color: $accent-dim;
+      padding: 2px 5px;
+      border-radius: 0;
+    }
+
+    /* ⚠ 위 규칙은 코드블록 안의 <code> 에도 걸린다.
+       rouge 는 <pre class="highlight"><code>…</code></pre> 를 만들고, 그 <code>
+       는 display:inline 이므로 배경이 줄마다 따로 칠해져 줄무늬처럼 보이고,
+       padding 2px 5px 때문에 들여쓰기까지 어긋난다. 코드블록 안에서는 되돌린다.
+       (색은 .highlight 의 토큰 클래스가 담당한다) */
+    pre code,
+    .highlight code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    div.highlighter-rouge, figure.highlight, pre.highlight {
+      border: 1px solid $line;
+      border-radius: 0;
+      background: $bg-code;
+    }
+
+    img { border: 1px solid $line; }
+
+    a { color: $accent; &:hover { color: $accent-dim; } }
+  }
+
+  /* 태그 */
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 34px; // 위와 같은 이유로 단축 속성 대신 세로만 지정
+  }
+  &__tag {
+    font-size: 0.6875rem;
+    padding: 5px 10px;
+    border: 1px solid #26282e;
+    color: #9aa0a8;
+
+    &:hover { border-color: $accent; color: $accent-dim; }
+  }
+
+  /* 관련 글 — 카드는 이전/다음의 __navcard 를 그대로 쓴다 */
+  &__related {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-top: 1px solid $line;
+    margin-top: 34px;
+    padding-top: 22px;
+    max-width: $post-measure;
+  }
+  &__related-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* 이전 / 다음 */
+  &__nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    border-top: 1px solid $line;
+    margin-top: 34px;
+    padding-top: 22px;
+    max-width: $post-measure;
+  }
+  &__navcard {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    border: 1px solid $line;
+    padding: 14px 16px;
+
+    &:hover { border-color: $accent; background: $bg-raised; }
+    &.is-next { text-align: right; }
+
+    em { font-style: normal; font-size: 0.65625rem; color: $text-faint; }
+    span {
+      font-family: $global-font-family;
+      font-size: 0.8125rem;
+      color: $text;
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+  }
+
+  /* 우측 레일 */
+  &__rail {
+    padding: 44px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    align-self: start;
+    position: sticky;
+    top: 2em;
+  }
+  &__label { font-size: 0.625rem; color: #4d5259; letter-spacing: 0.14em; }
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    &.is-divided { border-top: 1px solid $line; padding-top: 20px; }
+  }
+  &__whoami-name { font-family: $global-font-family; font-size: 0.78125rem; color: $text; }
+  &__links { display: flex; gap: 8px; }
+  &__btn {
+    font-size: 0.6875rem;
+    padding: 5px 10px;
+    border: 1px solid #26282e;
+    color: #9aa0a8;
+
+    &:hover { border-color: $accent; color: $accent-dim; }
+  }
+  &__seriescount { font-size: 0.71875rem; color: $text-dim; }
+}
+
+/* 목차 — 채워진 민트 헤더 제거, 시안 스타일로 */
+.tpost .toc {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  margin: 0;
+  float: none;
+  width: 100%;
+  font-family: $monospace-font-family;
+
+  header, h4, .nav__title {
+    background: transparent;
+    color: #4d5259;
+    font-family: $monospace-font-family;
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    padding: 0;
+    margin: 0 0 11px;
+    text-transform: uppercase;
+    border: 0;
+
+    i { display: none; }
+  }
+
+  .toc__menu {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+
+    a {
+      font-family: $global-font-family;
+      font-size: 0.75rem;
+      color: $text-dim;
+      border-left: 2px solid $line;
+      border-bottom: 0;
+      padding: 6px 0 6px 11px;
+      line-height: 1.5;
+
+      &:hover { color: $text; background: transparent; }
+    }
+
+    li ul li a { font-size: 0.71875rem; padding-left: 22px; }
+
+    .active a {
+      color: $accent-dim;
+      border-left-color: $accent;
+      background: transparent;
+    }
+  }
+}
+
+/* 시리즈 진행도 */
+.series-progress {
+  display: flex;
+  gap: 3px;
+  margin: 4px 0;
+
+  span { flex: 1; height: 3px; background: $line; }
+  span.done { background: $accent; }
+}
+
+@media (max-width: 64em) {
+  .tpost { grid-template-columns: 1fr; }
+  .tpost__main { border-right: 0; border-bottom: 1px solid $line; padding: 34px 28px 40px; }
+  /* 히어로 음수 margin 은 위 padding 과 짝 */
+  .tpost__hero { margin: -34px -28px 34px; padding: 40px 28px 32px; }
+  .tpost__rail { position: static; padding: 26px 28px 34px; }
+}
+
+@media (max-width: 37.5em) {
+  .tpost__main { padding: 26px 18px 32px; }
+  .tpost__hero { margin: -26px -18px 28px; padding: 32px 18px 26px; }
+  .tpost__title { font-size: 1.5rem; }
+  .tpost__nav,
+  .tpost__related-list { grid-template-columns: 1fr; }
+  .tpost__navcard.is-next { text-align: left; }
+}
+
+/* ==========================================================================
+   COMMENTS — Disqus 영역
+
+   댓글 블록은 _layouts/single.html 에서 </article> **밖**에 렌더되므로
+   .tpost 의 패딩을 못 받는다. 프레임 안쪽 여백을 직접 주고 본문과 정렬한다.
+   배경을 명시하는 이유: Disqus 는 iframe 안이라 CSS 로 색을 바꿀 수 없고,
+   컨테이너의 배경색을 읽어 라이트/다크를 자동 판별한다. 투명으로 두면
+   흰색으로 오판할 수 있다. (위젯 자체를 강제하려면 Disqus 관리자
+   Settings > Appearance > Color scheme = Dark 로 지정해야 한다.)
+   ========================================================================== */
+
+.tframe .page__comments {
+  float: none;
+  clear: both;
+  width: 100%;
+  margin: 0;
+  padding: 0 64px 48px;
+  background: $bg;
+  border-top: 1px solid $line;
+  color: $text;
+
+  .page__comments-title {
+    font-family: $monospace-font-family;
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    color: #4d5259;
+    text-transform: uppercase;
+    border-top: 0;
+    margin: 0 0 14px;
+    padding-top: 34px;
+  }
+
+  /* provider 를 giscus 로 바꿔도 같은 여백·배경을 쓰도록 함께 지정 */
+  #disqus_thread,
+  #giscus-comments { background: $bg; }
+}
+
+@media (max-width: 64em) {
+  .tframe .page__comments { padding: 0 28px 40px; }
+}
+
+@media (max-width: 37.5em) {
+  .tframe .page__comments { padding: 0 18px 32px; }
+}

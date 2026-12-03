@@ -1,9 +1,10 @@
 {% comment %}
-  아카이브(카테고리·태그·연도) 목록의 글 한 줄 — 날짜·카테고리 / 제목·요약 / 읽는 시간
+  Terminal Log — DATE / CAT / TITLE / READ 4열 로그 행
+  홈(_layouts/home.html)과 아카이브(_layouts/archive.html 계열)에서 공통 사용
 {% endcomment %}
 
 {% assign post_url = post.link | default: post.url %}
-{% assign post_cat = post.categories | first | default: "log" %}
+{% assign post_cat = post.categories | first | default: "log" | downcase %}
 {% assign words_per_minute = site.words_per_minute | default: 200 %}
 {% assign words = post.content | strip_html | number_of_words %}
 

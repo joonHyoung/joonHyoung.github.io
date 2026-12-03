@@ -25,9 +25,9 @@ FONT = sys.argv[1] if len(sys.argv) > 1 else "/usr/share/fonts/opentype/noto/Not
 KO = 1  # .ttc 안의 Korean 서체 인덱스 (Noto Sans CJK: 0=JP, 1=KR)
 
 W, H, PAD = 1200, 630, 80
-# _sass/notes-ui.scss 의 밝은 테마와 같은 색 (홈 카드 썸네일로도 쓰인다)
-BG, RAISED, LINE = "#ffffff", "#e6e8ec", "#e6e8ec"
-ACCENT, TEXT, DIM = "#e03e3e", "#1d2025", "#6b7280"
+# _sass/minimal-mistakes/skins/_terminal.scss 와 같은 색
+BG, RAISED, LINE = "#08090b", "#101319", "#1d1f24"
+ACCENT, TEXT, DIM = "#34d399", "#d7d9dd", "#7b8089"
 
 
 def front_matter(path):
@@ -41,9 +41,7 @@ def front_matter(path):
 
     header = re.search(r"^header:\n((?:[ \t]+.+\n?)+)", fm, re.M)
     image = re.search(r"^\s+image:\s*(.+)$", header.group(1), re.M) if header else None
-    cats = re.search(r"^categories:\s*\n\s*-\s*(.+)$", fm, re.M)
     return {
-        "category": cats.group(1).strip().strip("\"'") if cats else "",
         "title": get("title"),
         "series": get("series"),
         "strapline": get("strapline"),
@@ -86,7 +84,7 @@ def render(meta, date, dest):
     d.rectangle([0, 0, 10, H], fill=ACCENT)
 
     title = meta["title"]
-    label = meta["series"] or meta["strapline"] or meta["category"] or "POST"
+    label = meta["series"] or meta["strapline"] or "POST"
     # "오늘의 AI 뉴스 (2026년 10월 23일): 헤드라인들" → 시리즈명·날짜는 위 라벨이 이미 보여준다
     if meta["series"] and title.startswith(meta["series"]) and ": " in title:
         title = title.split(": ", 1)[1]

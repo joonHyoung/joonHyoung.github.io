@@ -17,7 +17,7 @@ layout: default
   JS 가 없으면 최신 {{ per_page }}개가 보이고 페이저는 숨은 상태로 남는다.
 {% endcomment %}
 
-{% assign per_page = 12 %}
+{% assign per_page = 5 %}
 
 {% comment %} 시리즈 목록 수집 {% endcomment %}
 {% assign series_names = "" | split: "," %}
@@ -29,71 +29,49 @@ layout: default
   {% endif %}
 {% endfor %}
 
-{% comment %}
-  카드 썸네일: 배포 워크플로가 만든 글별 공유 이미지(assets/images/og/<파일명>.png,
-  .github/scripts/og_images.py)를 쓴다. 생성 단계가 jekyll build 직전에 돌므로
-  site.static_files 로 존재 여부를 확인할 수 있다. 공유 이미지가 없는 글(직접 만든
-  header.image 가 있는 글)은 그 이미지를, 둘 다 없으면 CSS 대체 표지를 쓴다.
-{% endcomment %}
-{% assign og_files = "" | split: "," %}
-{% for f in site.static_files %}
-  {% if f.path contains "/assets/images/og/" %}
-    {% assign og_files = og_files | push: f.path %}
-  {% endif %}
-{% endfor %}
-
 <div class="tlog">
   <div class="tlog__main">
 
-    <div class="tlog__intro">
-      <h1>{{ site.title }}</h1>
-      {% if site.subtitle %}<p>{{ site.subtitle }}</p>{% endif %}
-    </div>
-
-    <div class="tlog__filter" role="toolbar" aria-label="카테고리 필터">
-      <button type="button" class="tlog__chip is-active" data-filter="all">전체</button>
+    <div class="tlog__filter">
+      <span class="tlog__filter-label">filter</span>
+      <button type="button" class="tlog__chip is-active" data-filter="all">all</button>
       {% for cat in site.categories %}
-        <button type="button" class="tlog__chip" data-filter="{{ cat[0] | downcase }}">{{ cat[0] }}</button>
+        <button type="button" class="tlog__chip" data-filter="{{ cat[0] | downcase }}">{{ cat[0] | downcase }}</button>
       {% endfor %}
-      <button type="button" class="tlog__sort" data-sort="newest">최신순</button>
+      <button type="button" class="tlog__sort" data-sort="newest">sort: newest</button>
     </div>
 
-    <div class="tlog__cards">
+    <div class="tlog__head">
+      <span>DATE</span><span>CAT</span><span>TITLE</span><span>READ</span>
+    </div>
+
+    <div class="tlog__rows">
       {% for post in site.posts %}
-        {% assign post_cat = post.categories | first | default: "log" %}
+        {% assign post_cat = post.categories | first | default: "log" | downcase %}
         {% assign words = post.content | strip_html | number_of_words %}
         {% assign wpm = site.words_per_minute | default: 200 %}
-        {% assign og_path = post.path | split: "/" | last | replace: ".md", ".png" | prepend: "/assets/images/og/" %}
-        {% if og_files contains og_path %}
-          {% assign thumb = og_path %}
-        {% else %}
-          {% assign thumb = post.header.teaser | default: post.header.image %}
-        {% endif %}
-        <a class="tlog__card{% if forloop.index > per_page %} is-hidden{% endif %}" href="{{ post.url | relative_url }}" data-cat="{{ post_cat | downcase }}" data-date="{{ post.date | date: '%Y%m%d' }}">
-          <span class="tlog__thumb">
-            {% if thumb %}
-              <img src="{{ thumb | relative_url }}" alt="" loading="lazy" decoding="async" width="1200" height="630">
-            {% else %}
-              <span class="tlog__thumb-fallback">{{ post.series | default: post_cat }}</span>
+        <a class="tlog__row{% if forloop.index > per_page %} is-hidden{% endif %}" href="{{ post.url | relative_url }}" data-cat="{{ post_cat }}" data-date="{{ post.date | date: '%Y%m%d' }}">
+          <span class="tlog__date">{{ post.date | date: "%Y-%m-%d" }}</span>
+          <span class="tlog__cat">{{ post_cat }}</span>
+          <span class="tlog__body">
+            <span class="tlog__title">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" }}</span>
+            {% if post.excerpt %}
+              <span class="tlog__excerpt">{{ post.excerpt | markdownify | strip_html | truncate: 130 }}</span>
+            {% endif %}
+            {% if post.tags.size > 0 %}
+              <span class="tlog__tags">{% for t in post.tags %}#{{ t | downcase | replace: " ", "-" }} {% endfor %}</span>
             {% endif %}
           </span>
-          <span class="tlog__card-body">
-            <span class="tlog__cat">{{ post_cat }}</span>
-            <span class="tlog__card-title">{{ post.title | markdownify | strip_html | strip }}</span>
-            {% assign excerpt_src = post.description | default: post.excerpt %}
-            {% if excerpt_src %}
-              <span class="tlog__excerpt">{{ excerpt_src | markdownify | strip_html | strip | truncate: 120 }}</span>
-            {% endif %}
-            <span class="tlog__meta">{{ post.date | date: "%Y.%m.%d" }} · {% if words < wpm %}1분{% else %}{{ words | divided_by: wpm }}분{% endif %}</span>
-          </span>
+          <span class="tlog__read">{% if words < wpm %}1분{% else %}{{ words | divided_by: wpm }}분{% endif %}</span>
         </a>
       {% endfor %}
     </div>
 
     {% comment %} 페이저는 JS 가 현재 필터 결과에 맞춰 그린다 {% endcomment %}
-    <nav class="tlog__pager" aria-label="페이지" hidden></nav>
+    <div class="tlog__pager" hidden></div>
   </div>
 
+  {% comment %} 하단 바는 프레임 공용(.tframe__foot, _layouts/default.html)이 담당한다 {% endcomment %}
   {% include log-sidebar.html series_names=series_names %}
 </div>
 
@@ -103,11 +81,11 @@ layout: default
   if (!wrap) return;
 
   var PER_PAGE = {{ per_page }};
-  var rowsBox = wrap.querySelector('.tlog__cards');
+  var rowsBox = wrap.querySelector('.tlog__rows');
   var pager   = wrap.querySelector('.tlog__pager');
   var sortBtn = wrap.querySelector('.tlog__sort');
   var chips   = Array.prototype.slice.call(wrap.querySelectorAll('.tlog__chip'));
-  var allRows = Array.prototype.slice.call(rowsBox.querySelectorAll('.tlog__card'));
+  var allRows = Array.prototype.slice.call(rowsBox.querySelectorAll('.tlog__row'));
 
   var state = { filter: 'all', sort: 'newest', page: 1 };
 
@@ -132,7 +110,6 @@ layout: default
       e.preventDefault();
       state.page = n;
       render();
-      wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     return a;
   }
@@ -158,14 +135,13 @@ layout: default
         if (i === state.page) {
           var cur = document.createElement('span');
           cur.className = 'is-current';
-          cur.textContent = String(i);
-          cur.setAttribute('aria-current', 'page');
+          cur.textContent = '[' + i + ']';
           pager.appendChild(cur);
         } else {
-          pager.appendChild(pageLink(String(i), i));
+          pager.appendChild(pageLink('[' + i + ']', i));
         }
       }
-      if (state.page < pages) pager.appendChild(pageLink('다음 →', state.page + 1));
+      if (state.page < pages) pager.appendChild(pageLink('next →', state.page + 1));
     }
     pager.hidden = pages <= 1;
   }
@@ -184,7 +160,7 @@ layout: default
     sortBtn.addEventListener('click', function () {
       state.sort = state.sort === 'newest' ? 'oldest' : 'newest';
       sortBtn.setAttribute('data-sort', state.sort);
-      sortBtn.textContent = state.sort === 'newest' ? '최신순' : '오래된순';
+      sortBtn.textContent = 'sort: ' + state.sort;
       state.page = 1;
       render();
     });
