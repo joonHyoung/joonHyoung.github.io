@@ -3,6 +3,8 @@ title: "AI 시대가 두렵다면 반복 업무 3가지부터 AI에 시켜 보�
 date: 2026-12-03 22:50:48 +0900
 description: "'정영진의 나쁜 질문' 영상에서 강정수 박사가 AI와 일자리, 시험, 반도체 수요, AI 버블, 개인이 할 수 있는 준비를 이야기합니다. 그 내용을 정리했습니다."
 permalink: /ai-skills/ai-agent-jobs-kang-jeongsu-summary/
+redirect_from:
+  - /ai-skills/ai-money-war-future-kang-jungsoo-interview/
 categories:
   - "AI Skills"
 tag:

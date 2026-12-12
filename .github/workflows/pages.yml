@@ -66,6 +66,17 @@ jobs:
           pip install --quiet pillow
           python .github/scripts/og_images.py
 
+      # 같은 유튜브 영상으로 쓴 글이 2개 이상이면 Actions 화면에 경고를 띄운다.
+      # 배포는 막지 않는다(다른 새 글까지 발행이 멈추면 안 되므로). 막는 것은
+      # 발행 전에 video_exists.py <URL> 로 확인하는 쪽이 담당한다.
+      - name: Check duplicate YouTube posts
+        continue-on-error: true
+        run: |
+          if ! out=$(python .github/scripts/video_exists.py --all); then
+            echo "$out"
+            echo "::warning title=중복 유튜브 글::같은 영상으로 쓴 글이 2개 이상 있습니다. 로그를 확인하세요."
+          fi
+
       - name: Build with Jekyll
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:

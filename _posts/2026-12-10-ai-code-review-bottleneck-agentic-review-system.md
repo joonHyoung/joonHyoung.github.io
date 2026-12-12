@@ -3,6 +3,8 @@ title: "AI 코드 리뷰 병목 해결법: 메타 엔지니어의 리뷰 시스�
 date: 2026-12-10 07:53:26 +0900
 description: "에이전트가 PR을 만드는 속도를 사람이 따라가지 못하는 문제를, 위험도 분류와 자동 머지, REVIEW.md 같은 시스템 설계로 푸는 방법을 소개한 영상을 요약합니다."
 permalink: /ai-skills/ai-code-review-bottleneck-agentic-review-system/
+redirect_from:
+  - /ai-skills/agentic-code-review-system/
 categories:
   - "AI Skills"
 tag:
