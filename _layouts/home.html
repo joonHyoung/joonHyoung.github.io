@@ -131,7 +131,17 @@ layout: default
 
     pager.textContent = '';
     if (pages > 1) {
+      /* 처음·끝·현재 앞뒤 2쪽만 보여주고 나머지는 … 로 줄인다.
+         전부 나열하면 글이 늘수록 줄이 길어져 우측 레일을 덮는다. */
+      var last = 0;
       for (var i = 1; i <= pages; i++) {
+        if (i !== 1 && i !== pages && Math.abs(i - state.page) > 2) continue;
+        if (last && i - last > 1) {
+          var gap = document.createElement('span');
+          gap.textContent = '…';
+          pager.appendChild(gap);
+        }
+        last = i;
         if (i === state.page) {
           var cur = document.createElement('span');
           cur.className = 'is-current';

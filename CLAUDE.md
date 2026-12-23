@@ -51,7 +51,7 @@ The root `Gemfile` mirrors the CI `.github/Gemfile` (both use the `github-pages`
   - Historical note: the legacy `--safe` Pages build only accepted whitelisted themes, which is why a `theme: jekyll-theme-hacker` line used to be load-bearing. The Actions workflow removed that constraint.
 - The home page is `index.html` (`layout: home`, `author_profile: true`). Previously duplicated as `index.md`/`index.markdown` — keep a single index file.
 - Comments: Disqus (`joonhyoung-github-io`). Search: lunr with full-content indexing. Analytics: Google gtag (`G-R6WK8J8QD8`).
-- Site skin is `air` (`minimal_mistakes_skin`); customize styling under `_sass/`.
+- Site skin is `terminal` (`minimal_mistakes_skin`), carrying the color palette of the stock `dark` skin. Palette: `_sass/minimal-mistakes/skins/_terminal.scss`; component styles: `_sass/terminal-ui.scss`. Do not just switch `minimal_mistakes_skin` to a stock skin: `terminal-ui.scss` uses variables (`$accent`, `$bg`, `$line`, …) that only `_terminal.scss` defines, so the build fails.
 - Various verification/ownership files (`google*.html`, `naver*.html`, `ads.txt`, `robots.txt`, `sitemap.xml`, `feed.xml`) are served as-is and should not be renamed.
 
 ## Architecture

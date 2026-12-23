@@ -24,22 +24,23 @@ $type-size-6: 0.8125rem;
 $type-size-7: 0.75rem;
 $type-size-8: 0.6875rem;
 
-/* 색 팔레트 (다크 기본) */
-$accent:                 #34d399;
-$accent-dim:             #6ee7b7;
-$bg:                     #08090b;
-$bg-raised:              #101319;
-$bg-code:                #0d1014;
-$line:                   #1d1f24;
-$line-soft:              #14161a;
-$frame-line:             #333842; // 바깥 프레임 테두리 — $line 보다 밝게(박스 경계 강조)
+/* 색 팔레트 — Minimal Mistakes 의 dark 스킨(_dark.scss) 색을 옮겨온 것.
+   terminal-ui.scss 가 이 변수들을 쓰므로 스킨 이름은 terminal 을 유지한다. */
+$accent:                 #00adb5;
+$accent-dim:             #40c2c8;
+$bg:                     #252a34;
+$bg-raised:              #30353e;
+$bg-code:                #1f242c;
+$line:                   #454951;
+$line-soft:              #373b44;
+$frame-line:             #5c6067; // 바깥 프레임 테두리 — $line 보다 밝게(박스 경계 강조)
 
 /* 포스트 본문 한 줄 길이. 너무 길면 읽기 나빠서 제한하고, 남는 폭은
    .tpost__main 안에서 좌우 auto 로 흡수해 가운데 정렬한다. */
 $post-measure:           740px;
-$text:                   #d7d9dd;
-$text-dim:               #7b8089;
-$text-faint:             #565b63;
+$text:                   #eaeaea;
+$text-dim:               #909297;
+$text-faint:             #8f9297;
 
 $background-color:       $bg;
 $text-color:             $text;
