@@ -85,7 +85,7 @@ body { background: $bg; }
   padding: 14px 28px;
   font-family: $monospace-font-family;
   font-size: 0.6875rem;
-  color: #929499;
+  color: #b4b7bd;
 }
 
 /* 화면이 좁아질수록 바깥 여백을 줄인다 — 좁은 폭에서 본문이 눌리지 않게 */
@@ -186,7 +186,7 @@ body { background: $bg; }
     font-family: $monospace-font-family;
     font-size: 0.625rem;
     letter-spacing: 0.14em;
-    color: #8f9297;
+    color: #b4b7bd;
     background: transparent;
     text-transform: uppercase;
   }
@@ -209,7 +209,7 @@ code, pre, .highlight { font-family: $monospace-font-family; }
   border: 1px solid #41454e;
   border-radius: 0;
   background: transparent;
-  color: #a9abae;
+  color: #b4b7bd;
 
   &:hover { border-color: $accent; color: $accent-dim; }
 }
@@ -240,11 +240,11 @@ code, pre, .highlight { font-family: $monospace-font-family; }
 .page__footer {
   border-top: 1px solid $line;
   background: $bg;
-  color: #929499;
+  color: #b4b7bd;
   font-family: $monospace-font-family;
   font-size: 0.6875rem;
 
-  a { color: #929499; &:hover { color: $accent-dim; } }
+  a { color: #b4b7bd; &:hover { color: $accent-dim; } }
 }
 
 /* 아카이브 목록 — DATE / CAT / TITLE / READ 4열 */
@@ -260,7 +260,7 @@ code, pre, .highlight { font-family: $monospace-font-family; }
     font-family: $monospace-font-family;
     font-size: 0.625rem;
     letter-spacing: 0.12em;
-    color: #929499;
+    color: #b4b7bd;
 
     span:last-child { text-align: right; }
   }
@@ -284,8 +284,8 @@ code, pre, .highlight { font-family: $monospace-font-family; }
   &__read { text-align: right; }
   &__cat  { font-family: $monospace-font-family; font-size: 0.71875rem; color: $accent; }
   &__title { font-size: 0.875rem; font-weight: 400; color: $text; line-height: 1.5; display: block; text-wrap: pretty; }
-  &__excerpt { font-size: 0.78125rem; color: #909397; line-height: 1.6; margin: 6px 0 0; text-wrap: pretty; }
-  &__tags { font-family: $monospace-font-family; font-size: 0.65625rem; color: #8f9297; display: block; margin-top: 6px; }
+  &__excerpt { font-size: 0.78125rem; color: #b4b7bd; line-height: 1.6; margin: 6px 0 0; text-wrap: pretty; }
+  &__tags { font-family: $monospace-font-family; font-size: 0.65625rem; color: #b4b7bd; display: block; margin-top: 6px; }
 }
 
 @media (max-width: 37.5em) {
@@ -346,12 +346,12 @@ body.layout--home {
     padding: 14px 28px;
     border-bottom: 1px solid $line;
   }
-  &__filter-label { font-size: 0.6875rem; color: #8f9297; }
+  &__filter-label { font-size: 0.6875rem; color: #b4b7bd; }
   &__chip {
     font-size: 0.6875rem;
     padding: 4px 11px;
     border: 1px solid #474b54;
-    color: #a9abae;
+    color: #b4b7bd;
     cursor: pointer;
     background: transparent;
     line-height: 1.4;
@@ -380,7 +380,7 @@ body.layout--home {
     border-bottom: 1px solid $line;
     font-size: 0.625rem;
     letter-spacing: 0.12em;
-    color: #929499;
+    color: #b4b7bd;
 
     span:last-child { text-align: right; }
   }
@@ -418,12 +418,12 @@ body.layout--home {
     display: block;
     font-family: $global-font-family;
     font-size: 0.78125rem;
-    color: #909397;
+    color: #b4b7bd;
     line-height: 1.6;
     margin-top: 6px;
     text-wrap: pretty;
   }
-  &__tags { display: block; font-size: 0.65625rem; color: #8f9297; margin-top: 6px; }
+  &__tags { display: block; font-size: 0.65625rem; color: #b4b7bd; margin-top: 6px; }
 
   /* 페이지네이션 — JS 가 현재 필터 결과에 맞춰 그린다.
      [hidden] 을 따로 지정하는 이유: display:flex 가 브라우저 기본
@@ -449,7 +449,7 @@ body.layout--home {
     flex-direction: column;
     gap: 26px;
   }
-  &__label { font-size: 0.625rem; color: #8f9297; letter-spacing: 0.14em; }
+  &__label { font-size: 0.625rem; color: #b4b7bd; letter-spacing: 0.14em; }
   &__search {
     display: flex;
     align-items: center;
@@ -473,7 +473,7 @@ body.layout--home {
     color: #c3c4c6;
 
     span:first-child { font-family: $global-font-family; }
-    span:last-child { color: #8f9297; }
+    span:last-child { color: #b4b7bd; }
     &:hover, &:hover span { color: $accent-dim; }
   }
   &__tagcloud { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -482,7 +482,7 @@ body.layout--home {
     line-height: 1.4;
     padding: 3px 8px;
     border: 1px solid #3f434c;
-    color: #9b9da2;
+    color: #b4b7bd;
 
     &:hover { border-color: $accent; color: $accent-dim; }
   }
@@ -502,7 +502,7 @@ body.layout--home {
     color: #c3c4c6;
 
     span:first-child { font-family: $global-font-family; }
-    span:last-child { color: #8f9297; }
+    span:last-child { color: #b4b7bd; }
   }
 
   &__whoami {
@@ -526,7 +526,7 @@ body.layout--home {
     font-size: 0.6875rem;
     padding: 5px 10px;
     border: 1px solid #41454e;
-    color: #a9abae;
+    color: #b4b7bd;
 
     &:hover { border-color: $accent; color: $accent-dim; }
   }
@@ -668,7 +668,7 @@ body.layout--single {
     p, li {
       font-size: 1rem;
       line-height: 1.9;
-      color: #b3b5b8;
+      color: #e4e6ea; // 본문 — 배경 대비 11 이상 유지
       text-wrap: pretty;
     }
 
@@ -677,25 +677,25 @@ body.layout--single {
       font-weight: 500;
       font-size: 0.6875rem;
       letter-spacing: 0.1em;
-      color: #8f9297;
+      color: #f1f1f1;
       text-transform: none;
       border: 0;
       margin: 2.8em 0 1em;
       line-height: 1.5;
 
-      &:before { content: "## "; color: #8f9296; }
+      &:before { content: "## "; color: #b4b7bd; }
     }
 
-    strong { color: #dbdbdd; }
+    strong { color: #ffffff; }
 
     blockquote {
       border-left: 2px solid $accent;
       padding: 2px 0 2px 20px;
       margin: 1.6em 0;
       font-style: normal;
-      color: #d1d2d3;
+      color: #e4e6ea;
 
-      p { color: #d1d2d3; }
+      p { color: #e4e6ea; }
     }
 
     /* 인라인 코드 (본문 중간의 `code`) */
@@ -727,7 +727,7 @@ body.layout--single {
 
     img { border: 1px solid $line; }
 
-    a { color: $accent; &:hover { color: $accent-dim; } }
+    a { color: $accent-dim; &:hover { color: #ffffff; } }
   }
 
   /* 태그 */
@@ -741,7 +741,7 @@ body.layout--single {
     font-size: 0.6875rem;
     padding: 5px 10px;
     border: 1px solid #41454e;
-    color: #a9abae;
+    color: #b4b7bd;
 
     &:hover { border-color: $accent; color: $accent-dim; }
   }
@@ -802,7 +802,7 @@ body.layout--single {
     position: sticky;
     top: 2em;
   }
-  &__label { font-size: 0.625rem; color: #8f9297; letter-spacing: 0.14em; }
+  &__label { font-size: 0.625rem; color: #b4b7bd; letter-spacing: 0.14em; }
   &__group {
     display: flex;
     flex-direction: column;
@@ -816,7 +816,7 @@ body.layout--single {
     font-size: 0.6875rem;
     padding: 5px 10px;
     border: 1px solid #41454e;
-    color: #a9abae;
+    color: #b4b7bd;
 
     &:hover { border-color: $accent; color: $accent-dim; }
   }
@@ -835,7 +835,7 @@ body.layout--single {
 
   header, h4, .nav__title {
     background: transparent;
-    color: #8f9297;
+    color: #b4b7bd;
     font-family: $monospace-font-family;
     font-size: 0.625rem;
     letter-spacing: 0.14em;
@@ -926,7 +926,7 @@ body.layout--single {
     font-family: $monospace-font-family;
     font-size: 0.625rem;
     letter-spacing: 0.14em;
-    color: #8f9297;
+    color: #b4b7bd;
     text-transform: uppercase;
     border-top: 0;
     margin: 0 0 14px;
