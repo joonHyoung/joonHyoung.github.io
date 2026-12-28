@@ -2,9 +2,11 @@
 title: "조선미 교수의 훈육·양육 인터뷰: 친구 같은 부모의 한계와 행동 수정"
 date: 2026-12-28 13:06:59 +0900
 description: "아주대 정신건강의학과 조선미 교수가 인터뷰에서 설명한 훈육 원칙을 정리했습니다. 친구 같은 부모의 한계, 행동 수정의 원리, 아이의 독립과 또래 관계를 다룹니다."
-permalink: /ai-skills/cho-sunmi-parenting-discipline-interview/
+permalink: /parenting/cho-sunmi-parenting-discipline-interview/
+redirect_from:
+  - /ai-skills/cho-sunmi-parenting-discipline-interview/
 categories:
-  - "AI Skills"
+  - "육아"
 tag:
   - "훈육"
   - "양육"

@@ -2,9 +2,11 @@
 title: "AI 시대 자녀 교육, 조벽 교수가 말하는 부모의 방향 전환"
 date: 2026-12-28 13:21:34 +0900
 description: "지식인 클래스 EP.08에서 조벽 교수가 AI 시대에 부모가 바꿔야 할 자녀 교육의 방향을 설명합니다. 인간 고유의 특성, 질문, 기여, 안전한 집이라는 네 가지가 핵심입니다."
-permalink: /ai-skills/ai-era-parenting-jo-byuk-interview/
+permalink: /parenting/ai-era-parenting-jo-byuk-interview/
+redirect_from:
+  - /ai-skills/ai-era-parenting-jo-byuk-interview/
 categories:
-  - "AI Skills"
+  - "육아"
 tag:
   - "AI 시대 교육"
   - "자녀 교육"

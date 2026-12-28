@@ -27,6 +27,8 @@ sidebar-categories:
         url: /categories/#apple
       - title: "Swift"
         url: /categories/#swift
+      - title: "육아"
+        url: /categories/#육아
   - title: "모아보기"
     children:
       - title: "전체 카테고리"
